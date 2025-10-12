@@ -1,0 +1,89 @@
+# Experiment 1: Varying Depth
+print("="*50)
+print("🚀 EXPERIMENT 1: VARYING MODEL DEPTH (Width = 32)")
+print("="*50)
+depth_results = []
+fixed_width = 32
+depth_options = [2, 3, 4, 5]
+train_params = {'lr': 0.03, 'batch_size': 128, 'max_epochs': 250}
+
+for depth in depth_options:
+    arch_title = f"Arch: Depth={depth}, Width={fixed_width}, Activation=Tanh"
+    print(f"\n--- Training: {arch_title} ---")
+    
+    # Define and train model
+    layers = [Linear(2, fixed_width, Tanh())]
+    for _ in range(depth - 2):
+        layers.append(Linear(fixed_width, fixed_width, Tanh()))
+    layers.append(Linear(fixed_width, 1, Sigmoid()))
+    model = Model(layers, loss_type='bce')
+    
+    train_loop(model, dataset, **train_params)
+    
+    # Predict and evaluate
+    pred_flat = model.predict(pred_grid)
+    prediction_map = (pred_flat > 0.5).astype(int).reshape(dataset.H, dataset.W)
+    accuracy = np.mean(ground_truth_map == prediction_map)
+    print(f"Final Accuracy: {accuracy*100:.2f}%")
+    
+    # Always store the results
+    depth_results.append({'depth': depth, 'accuracy': accuracy})
+    
+    # Only show the plot if accuracy is > 87%
+    if accuracy > 0.87:
+        print("Accuracy > 85%, displaying comparison map...")
+        show_map_comparison(ground_truth_map, prediction_map, arch_title, accuracy)
+    else:
+        print("Accuracy is not > 85%, skipping map display.")
+
+
+# Experiment 2: Varying Width
+print("\n" * 2)
+print("="*50)
+print("🚀 EXPERIMENT 2: VARYING MODEL WIDTH (Depth = 4)")
+print("="*50)
+width_results = []
+fixed_depth = 4
+width_options = [16, 32, 64, 128]
+
+for width in width_options:
+    arch_title = f"Arch: Depth={fixed_depth}, Width={width}, Activation=Tanh"
+    print(f"\n--- Training: {arch_title} ---")
+    
+    # Define and train model
+    layers = [Linear(2, width, Tanh())]
+    for _ in range(fixed_depth - 2):
+        layers.append(Linear(width, width, Tanh()))
+    layers.append(Linear(width, 1, Sigmoid()))
+    model = Model(layers, loss_type='bce')
+    
+    train_loop(model, dataset, **train_params)
+    
+    # Predict and evaluate
+    pred_flat = model.predict(pred_grid)
+    prediction_map = (pred_flat > 0.5).astype(int).reshape(dataset.H, dataset.W)
+    accuracy = np.mean(ground_truth_map == prediction_map)
+    print(f"Final Accuracy: {accuracy*100:.2f}%")
+    
+    # Always store the results
+    width_results.append({'width': width, 'accuracy': accuracy})
+
+    # Only show the plot if accuracy is > 87%
+    if accuracy > 0.87:
+        print("Accuracy > 85%, displaying comparison map...")
+        show_map_comparison(ground_truth_map, prediction_map, arch_title, accuracy)
+    else:
+        print("Accuracy is not > 85%, skipping map display.")
+
+
+# Final Summary Plots
+print("\n" * 2)
+print("="*50)
+print("📊 FINAL SUMMARY OF EXPERIMENTS")
+print("="*50)
+
+# Plot summary for Depth experiment
+plot_summary_results(pd.DataFrame(depth_results), 'depth', 'Final Accuracy vs. Model Depth')
+
+# Plot summary for Width experiment
+plot_summary_results(pd.DataFrame(width_results), 'width', 'Final Accuracy vs. Model Width')
