@@ -3,18 +3,27 @@
 ==================================================
 
 --- Training: Arch: Depth=2, Width=16, Activation=ReLU ---
-INFO: Early stopping triggered at epoch 40.
+INFO: Early stopping triggered at epoch 42.
 Final Accuracy: 79.44%
 Accuracy is not > 87%, skipping map display.
 
 --- Training: Arch: Depth=2, Width=32, Activation=ReLU ---
-INFO: Early stopping triggered at epoch 58.
+INFO: Early stopping triggered at epoch 41.
 Final Accuracy: 79.44%
 Accuracy is not > 87%, skipping map display.
 
 --- Training: Arch: Depth=2, Width=64, Activation=ReLU ---
-INFO: Early stopping triggered at epoch 53.
+INFO: Early stopping triggered at epoch 62.
 Final Accuracy: 79.44%
 Accuracy is not > 87%, skipping map display.
 
 --- Training: Arch: Depth=2, Width=128, Activation=ReLU ---
+INFO: Early stopping triggered at epoch 64.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=3, Width=16, Activation=ReLU ---
+Final Accuracy: 83.24%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=3, Width=32, Activation=ReLU ---
