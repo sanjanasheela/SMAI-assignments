@@ -1,6 +1,6 @@
 
 🚀 Starting Challenge Search for >= 91.0% accuracy at Sun Oct 12 11:36:07 2025...
-
+[128, 128, 64, 64, 32]
 --- Training: Config #1: Tanh, Hidden=[128, 64] ---
 INFO: Early stopping triggered at epoch 961.
 Result: Accuracy=89.84%, Params=8705, Samples=2402500
