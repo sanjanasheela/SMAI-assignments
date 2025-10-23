@@ -1,0 +1,58 @@
+_wandb:
+    value:
+        cli_version: 0.22.2
+        e:
+            0pxavy4qnm7z82d81suiv1g3p6ala8th:
+                codePath: 1.ipynb
+                codePathLocal: 1.ipynb
+                cpu_count: 4
+                cpu_count_logical: 8
+                disk:
+                    /:
+                        total: "189103702016"
+                        used: "120393777152"
+                email: sanjanashee4@gmail.com
+                executable: /home/sanjana-sheela/miniconda3/envs/smai-2/bin/python
+                git:
+                    commit: 5cd4163c1f7fefdcefbff7309c46408370641393
+                    remote: https://github.com/SMAI-M25/assignment-4-sanjanasheela.git
+                host: sanjana-sheela-Latitude-7420
+                memory:
+                    total: "33370669056"
+                os: Linux-6.14.0-29-generic-x86_64-with-glibc2.39
+                program: /home/sanjana-sheela/Documents/SMAI/assignment-4-sanjanasheela/1.ipynb
+                python: CPython 3.10.18
+                root: /home/sanjana-sheela/Documents/SMAI/assignment-4-sanjanasheela
+                startedAt: "2025-10-19T18:57:52.445332Z"
+                writerId: 0pxavy4qnm7z82d81suiv1g3p6ala8th
+        m: []
+        python_version: 3.10.18
+        t:
+            "1":
+                - 1
+                - 5
+                - 41
+                - 53
+            "2":
+                - 1
+                - 5
+                - 41
+                - 53
+            "3":
+                - 2
+                - 13
+                - 16
+            "4": 3.10.18
+            "5": 0.22.2
+            "8":
+                - 1
+            "12": 0.22.2
+            "13": linux-x86_64
+epochs:
+    value: 10
+lambda_ce:
+    value: 1
+lambda_mse:
+    value: 1
+optimizer:
+    value: Adam

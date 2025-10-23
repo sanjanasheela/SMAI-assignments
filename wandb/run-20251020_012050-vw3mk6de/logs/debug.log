@@ -1,0 +1,17 @@
+2025-10-20 01:20:50,157 INFO    MainThread:34219 [wandb_init.py:setup_run_log_directory():705] Logging user logs to /home/sanjana-sheela/Documents/SMAI/assignment-4-sanjanasheela/wandb/run-20251020_012050-vw3mk6de/logs/debug.log
+2025-10-20 01:20:50,157 INFO    MainThread:34219 [wandb_init.py:setup_run_log_directory():706] Logging internal logs to /home/sanjana-sheela/Documents/SMAI/assignment-4-sanjanasheela/wandb/run-20251020_012050-vw3mk6de/logs/debug-internal.log
+2025-10-20 01:20:50,157 INFO    MainThread:34219 [wandb_init.py:init():832] calling init triggers
+2025-10-20 01:20:50,157 INFO    MainThread:34219 [wandb_init.py:init():837] wandb.init called with sweep_config: {}
+config: {'lambda_ce': 1, 'lambda_mse': 1, 'optimizer': 'Adam', 'epochs': 10, '_wandb': {}}
+2025-10-20 01:20:53,294 INFO    MainThread:34219 [wandb_init.py:init():880] starting backend
+2025-10-20 01:20:53,295 INFO    MainThread:34219 [wandb_init.py:init():883] sending inform_init request
+2025-10-20 01:20:53,296 INFO    MainThread:34219 [wandb_init.py:init():891] backend started and connected
+2025-10-20 01:20:53,298 INFO    MainThread:34219 [wandb_run.py:_label_probe_notebook():1330] probe notebook
+2025-10-20 01:20:53,298 INFO    MainThread:34219 [wandb_init.py:init():961] updated telemetry
+2025-10-20 01:20:53,303 INFO    MainThread:34219 [wandb_init.py:init():985] communicating run to backend with 90.0 second timeout
+2025-10-20 01:20:54,239 INFO    MainThread:34219 [wandb_init.py:init():1036] starting run threads in backend
+2025-10-20 01:20:54,342 INFO    MainThread:34219 [wandb_run.py:_console_start():2509] atexit reg
+2025-10-20 01:20:54,343 INFO    MainThread:34219 [wandb_run.py:_redirect():2357] redirect: wrap_raw
+2025-10-20 01:20:54,343 INFO    MainThread:34219 [wandb_run.py:_redirect():2426] Wrapping output streams.
+2025-10-20 01:20:54,343 INFO    MainThread:34219 [wandb_run.py:_redirect():2449] Redirects installed.
+2025-10-20 01:20:54,344 INFO    MainThread:34219 [wandb_init.py:init():1076] run started, returning control to user process
