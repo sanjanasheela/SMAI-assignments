@@ -118,10 +118,44 @@ def select_best_binary_split(x_NF, y_N, MIN_SAMPLES_LEAF=1):
         # Your goal is *correctness*, don't prioritize speed or efficiency yet.
         # Hint: You may need several lines of code, maybe a for loop.
         # Hint 2: look below at how we assemble the left and right child 
-        left_yhat_V = np.zeros(V) # TODO fixme
-        right_yhat_V = np.ones(V) # TODO fixme
-        left_cost_V = np.zeros(V) # TODO fixme
-        right_cost_V = np.ones(V) # TODO fixme
+        # left_yhat_V = np.zeros(V) # TODO fixme
+        # right_yhat_V = np.ones(V) # TODO fixme
+        # left_cost_V = np.zeros(V) # TODO fixme
+        # right_cost_V = np.ones(V) # TODO fixme
+        left_yhat_V = np.zeros(V)
+        right_yhat_V = np.zeros(V)
+        left_cost_V = np.zeros(V)
+        right_cost_V = np.zeros(V)
+        for v in range(V):
+            thresh_val = possib_xthresh_V[v]
+            
+            # 1. Create split
+            left_mask_N = x_NF[:, f] < thresh_val
+            right_mask_N = np.logical_not(left_mask_N)
+            
+            # 2. Get y values for left and right
+            y_L = y_N[left_mask_N]
+            y_R = y_N[right_mask_N]
+            
+            # 3. Calculate mean (prediction) for left and right
+            #    The MIN_SAMPLES_LEAF check above ensures y_L and y_R are not empty
+            left_yhat = np.mean(y_L)
+            right_yhat = np.mean(y_R)
+            
+            # 4. Store predictions
+            left_yhat_V[v] = left_yhat
+            right_yhat_V[v] = right_yhat
+            
+            # 5. Calculate cost (Sum of Squared Errors) for left and right
+            #    Cost = sum( (y_i - y_hat)^2 )
+            left_cost = np.sum(np.square(y_L - left_yhat))
+            right_cost = np.sum(np.square(y_R - right_yhat))
+            
+            # 6. Store costs
+            left_cost_V[v] = left_cost
+            right_cost_V[v] = right_cost
+
+
         total_cost_V = left_cost_V + right_cost_V
 
         # Check if there is any split that improves our cost or predictions.
@@ -134,7 +168,8 @@ def select_best_binary_split(x_NF, y_N, MIN_SAMPLES_LEAF=1):
             continue
         
         # TODO pick out the split candidate that has best cost
-        chosen_v_id = -1 # TODO fixme
+        # chosen_v_id = -1 # TODO fixme
+        chosen_v_id = np.argmin(total_cost_V)
         cost_F[f] = total_cost_V[chosen_v_id]
         thresh_val_F[f] = possib_xthresh_V[chosen_v_id]
 
@@ -154,8 +189,9 @@ def select_best_binary_split(x_NF, y_N, MIN_SAMPLES_LEAF=1):
     x_RF, y_R = x_NF[right_mask_N], y_N[right_mask_N]
 
     # TODO uncomment below to verify your cost computation
-    # left_cost = np.sum(np.square(y_L - np.mean(y_L)))
-    # right_cost = np.sum(np.square(y_R - np.mean(y_R)))
-    # assert np.allclose(cost_F[best_feat_id], left_cost + right_cost)
+    left_cost = np.sum(np.square(y_L - np.mean(y_L)))
+    right_cost = np.sum(np.square(y_R - np.mean(y_R)))
+    assert np.allclose(cost_F[best_feat_id], left_cost + right_cost)
+    
 
     return (best_feat_id, best_thresh_val, x_LF, y_L, x_RF, y_R)

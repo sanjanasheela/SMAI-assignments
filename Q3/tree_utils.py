@@ -111,13 +111,23 @@ class InternalDecisionNode(object):
         # TODO determine which of the input T examples belong to the 
         # left child and which belong to the right
         # Hint: use this node's "feat_id" and "thresh_val" attributes
+        left_mask_T = x_TF[:, self.feat_id] < self.thresh_val
+        
+        right_mask_T = np.logical_not(left_mask_T)
+
 
         # TODO ask the left child for its predictions (call 'predict')
+        yhat_left_T = self.left_child.predict(x_TF[left_mask_T])
         # TODO ask the right child for its predictions (call 'predict')
+        yhat_right_T = self.right_child.predict(x_TF[right_mask_T])
         
         # TODO aggregate all predictions and return one array
         # Hint: Make sure to preserve the order of examples as in the input.
-        yhat_T = 1.2345 * np.ones(T, dtype=np.float64) # TODO fixme
+        yhat_T = np.empty(T, dtype=np.float64)
+        # yhat_T = 1.2345 * np.ones(T, dtype=np.float64) # TODO fixme
+        yhat_T[left_mask_T] = yhat_left_T
+        # All examples that went right get the right predictions.
+        yhat_T[right_mask_T] = yhat_right_T
         return yhat_T
 
 
@@ -181,7 +191,10 @@ class LeafNode(object):
         # TODO return one array with prediction determined by training set
         # Hint: Use this node's attribute "y_N", accessed by "self.y_N"
         # This is an array of all y values that reach this leaf in train set.
-        yhat_T = -1.2345 * np.ones(T) # TODO fixme
+        prediction_value = np.mean(self.y_N)
+
+        # yhat_T = -1.2345 * np.ones(T) # TODO fixme
+        yhat_T = np.full(shape=T, fill_value=prediction_value, dtype=np.float64)
         return yhat_T
 
 
