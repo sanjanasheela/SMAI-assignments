@@ -1,0 +1,16 @@
+Saved closed-loop forecast to ./q2_deliverables/closedloop_lstm_p5_1763371704.png
+
+
+=== Draft discussion (edit after inspection) ===
+
+Model: lstm, history length p=5, hidden_size=64, epochs=30.
+Training pairs: 37795, Validation pairs: 8095, Test pairs: 8095.
+Best validation MSE (normalized scale): 0.9677398282256036.
+
+Observations:
+1) Prediction performance: test MSE=0.024276, MAE=0.043035. The scatter and timeseries plots saved under ./q2_deliverables show how well one-step-ahead predictions match ground truth.
+2) Validation curves: training and validation MSE were recorded per epoch and saved as ./q2_deliverables/val_curves_lstm_p5_1763371704.png. Use them to judge under/overfitting.
+3) History length and model complexity: using p=5 gave the results above. If you increase p you add more past context but also increase model capacity (linear model adds p parameters; LSTM increases internal dimension). If val loss decreases when increasing p → longer memory helps; if val loss increases or gap widens → overfitting or past context not useful.
+4) Recommended next steps: run a small hyperparameter sweep over p in [3,5,10], hidden_size in [32,64,128], and compare validation curves and final test MSE. Record results in hyperparams_table.csv (already appended).
+
+=== End discussion draft ===

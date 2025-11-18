@@ -1,0 +1,15 @@
+{
+  "single_step": {
+    "dl_mae": 0.04657669029256073,
+    "dl_mse": 0.024029435309045673,
+    "lin_mae": 0.04666737959310182,
+    "lin_mse": 0.02462168546785576,
+    "lasso_mae": 0.047625200268448964,
+    "lasso_mse": 0.024665753857619686
+  },
+  "horizon_csv": "./q2_eval_parsimony_stability_fixed/mse_vs_horizon_fixed.csv",
+  "parsimony_csv": "./q2_eval_parsimony_stability_fixed/parsimony_sweep_fixed.csv",
+  "parsimony_plot": "./q2_eval_parsimony_stability_fixed/parsimony_tradeoff_fixed.png",
+  "error_vs_horizon_plot": "./q2_eval_parsimony_stability_fixed/error_vs_horizon_fixed.png",
+  "stability_plot": "./q2_eval_parsimony_stability_fixed/stability_plot_fixed.png"
+}
