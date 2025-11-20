@@ -1,97 +1,112 @@
-# identify.py
-"""
-Q2.3 – Recover a recurrent analytical expression g_phi(x_{k-1}...x_{k-p})
-
-This script:
- - Loads sequences using DataPrep
- - Builds (history -> next) pairs
- - Fits interpretable models:
-       1. Linear Regression (OLS)
-       2. Lasso Regression (sparse)
-       3. Polynomial Regression (optional)
- - Prints discovered recurrence
- - Plots prediction comparison and residuals
-"""
-
+import torch
 import numpy as np
-import matplotlib.pyplot as plt
-from sklearn.linear_model import LinearRegression, Lasso
-from sklearn.preprocessing import PolynomialFeatures
-from data_prep import DataPrep
+from sklearn.metrics import mean_absolute_error, mean_squared_error
+
+# If you use the LinearAR class from model.py, this will import it when available.
+# The function extract_ar_parameters expects the saved state dict of that exact class.
+try:
+    from model import LinearAR
+except Exception:
+    LinearAR = None
 
 
-def fit_linear_ar(X, y):
-    model = LinearRegression().fit(X, y)
-    return model
+def extract_ar_parameters(model_path: str, p: int):
+    
+    if LinearAR is None:
+        raise RuntimeError("LinearAR class not found in model.py. Please ensure model.py is available.")
+
+    model = LinearAR(p)
+    state = torch.load(model_path, map_location="cpu")
+    model.load_state_dict(state)
+
+    # linear.weight shape -> [1, p], bias shape -> [1]
+    weights = model.linear.weight.detach().cpu().numpy().flatten()
+    bias = model.linear.bias.detach().cpu().numpy().item()
+    return weights, bias
 
 
-def fit_lasso_ar(X, y, alpha=1e-3):
-    model = Lasso(alpha=alpha).fit(X, y)
-    return model
+def fit_analytical_recurrence_ols(X_histories, y_targets):
+    
+    X = np.asarray(X_histories, dtype=float)
+    y = np.asarray(y_targets, dtype=float).reshape(-1, 1)
+    ones = np.ones((X.shape[0], 1), dtype=float)
+    X_aug = np.hstack([ones, X])  # [1, x_{k-1}, ..., x_{k-p}]
+    # solve least squares
+    theta, *_ = np.linalg.lstsq(X_aug, y, rcond=None)
+    theta = theta.flatten()
+    bias = float(theta[0])
+    coeffs = theta[1:]
+    return coeffs, bias
 
 
-def fit_poly(X, y, degree=2):
-    poly = PolynomialFeatures(degree=degree, include_bias=True)
-    Xp = poly.fit_transform(X)
-    model = LinearRegression().fit(Xp, y)
-    return model, poly
+def analytical_recurrence_predict_batch(coeffs, bias, X_histories):
+   
+    X = np.asarray(X_histories, dtype=float)
+    preds = X.dot(coeffs) + bias
+    return preds
 
 
-def print_ar_equation(model, p, name="AR Model"):
-    coefs = model.coef_
-    intercept = model.intercept_
-    print("\n======================")
-    print(f"{name} – analytical recurrence")
-    print("======================")
-    print(f"x_k = {intercept:.5f}", end="")
-    for i in range(p):
-        print(f" + ({coefs[i]:.5f}) * x_(k-{i+1})", end="")
-    print("\n")
+def analytical_recurrence_single_step_from_params(history_vector, coeffs, bias):
+    """
+    Single-step prediction. history_vector can be a 1D array-like of length p.
+    """
+    h = np.asarray(history_vector, dtype=float).flatten()
+    return float(h.dot(coeffs) + bias)
 
 
-def identify(csv_path, history_len=5):
-    dp = DataPrep(history_len=history_len)
-    seqs = dp.load_sequences(csv_path)
-    dp.create_splits(seqs, train_frac=0.7, val_frac=0.15)
+def compute_residuals_and_metrics(coeffs, bias, X_histories, y_true_orig, scaler=None, model_preds=None):
+   
+    X = np.asarray(X_histories)
+    y_true = np.asarray(y_true_orig).flatten()
 
-    X_train, y_train = dp.create_history_pairs(dp.train_seqs)
-    X_test, y_test = dp.create_history_pairs(dp.test_seqs)
+    # Analytical normalized preds (if X is normalized)
+    analytic_norm = analytical_recurrence_predict_batch(coeffs, bias, X)
 
-    # ---- 1. Linear AR(p)
-    linear_model = fit_linear_ar(X_train, y_train)
-    print_ar_equation(linear_model, history_len, "Linear AR(p)")
+    if scaler is not None:
+        # If scaler provided, assume analytic_norm is in normalized scale and inverse transform
+        analytic_orig = scaler.inverse_transform(analytic_norm.reshape(-1, 1)).flatten()
+    else:
+        analytic_orig = analytic_norm
 
-    # ---- 2. Lasso AR(p) for sparsity
-    lasso_model = fit_lasso_ar(X_train, y_train, alpha=1e-3)
-    print_ar_equation(lasso_model, history_len, "Lasso AR(p) (Sparse)")
+    res = {}
+    res['analytic'] = {
+        'preds_orig': analytic_orig,
+        'residuals': y_true - analytic_orig,
+        'MAE': float(mean_absolute_error(y_true, analytic_orig)),
+        'MSE': float(mean_squared_error(y_true, analytic_orig))
+    }
 
-    # ---- 3. Polynomial regression (optional)
-    poly_model, poly = fit_poly(X_train, y_train, degree=2)
-    print("\nPolynomial AR(2) model recovered (coefficients available but large).")
+    if model_preds is not None:
+        for name, preds in model_preds.items():
+            preds_arr = np.asarray(preds).flatten()
+            if scaler is not None:
+                preds_orig = scaler.inverse_transform(preds_arr.reshape(-1, 1)).flatten()
+            else:
+                preds_orig = preds_arr
+            res[name] = {
+                'preds_orig': preds_orig,
+                'residuals': y_true - preds_orig,
+                'MAE': float(mean_absolute_error(y_true, preds_orig)),
+                'MSE': float(mean_squared_error(y_true, preds_orig))
+            }
 
-    # ---- Evaluate linear model
-    pred = linear_model.predict(X_test)
-    mse = np.mean((pred - y_test) ** 2)
-    print("\nTest MSE (Linear AR):", mse)
-
-    # ---- Plots
-    plt.figure(figsize=(5, 4))
-    plt.scatter(y_test, pred, s=10)
-    plt.plot([min(y_test), max(y_test)], [min(y_test), max(y_test)], 'r--')
-    plt.xlabel("True")
-    plt.ylabel("Pred")
-    plt.title("True vs Pred (Linear AR)")
-    plt.tight_layout()
-    plt.show()
-
-    plt.figure(figsize=(5, 4))
-    plt.plot(pred[:200], label="Pred")
-    plt.plot(y_test[:200], label="True")
-    plt.legend()
-    plt.title("Linear AR one-step predictions")
-    plt.tight_layout()
-    plt.show()
-
-    return linear_model, lasso_model, poly_model
+    return res
 
 
+def compare_and_report(coeffs, bias, X_histories_norm, y_test_norm, scaler, dl_models_preds_norm=None):
+   
+    # Convert y_test_norm to original scale
+    if scaler is not None:
+        y_test_orig = scaler.inverse_transform(np.asarray(y_test_norm).reshape(-1, 1)).flatten()
+    else:
+        y_test_orig = np.asarray(y_test_norm).flatten()
+
+    report = compute_residuals_and_metrics(coeffs, bias, X_histories_norm, y_test_orig, scaler, dl_models_preds_norm)
+
+    # print short summary
+    print("Analytical recurrence -- MAE: {:.6f}, MSE: {:.6f}".format(report['analytic']['MAE'], report['analytic']['MSE']))
+    if dl_models_preds_norm is not None:
+        for name in dl_models_preds_norm.keys():
+            print(f"{name} -- MAE: {report[name]['MAE']:.6f}, MSE: {report[name]['MSE']:.6f}")
+
+    return report

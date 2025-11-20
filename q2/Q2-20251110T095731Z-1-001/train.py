@@ -1,211 +1,202 @@
-# train.py
-"""
-Training script for sequence prediction (Assignment Q2).
-
-Usage in notebook:
-    from train import train
-    model, dp = train(csv_path=CSV_PATH, model_name='lstm', history_len=5, epochs=30)
-
-Or run as CLI:
-    python train.py --csv "/path/to/data.csv" --model lstm --history 5 --epochs 30
-
-Supported models: 'linear', 'mlp', 'lstm'
-Requires data_prep.DataPrep (data_prep.py) in the same folder or pythonpath.
-"""
-
-import os
-import argparse
-import random
-from typing import Tuple, Optional
-
-import numpy as np
 import torch
 import torch.nn as nn
+import torch.optim as optim
 from torch.utils.data import TensorDataset, DataLoader
+import numpy as np
+from model import LinearAR, SimpleMLP, SimpleRNN, SimpleGRU
+from data_prep import load_data_and_process
 
-# local imports
-from data_prep import DataPrep
-from model import LinearAR, MLPRegressor, LSTMRegressor
+LEARNING_RATE = 0.001
+EPOCHS = 100
+BATCH_SIZE = 32
 
-
-def set_seed(seed: int = 0):
-    random.seed(seed)
-    np.random.seed(seed)
-    torch.manual_seed(seed)
-    if torch.cuda.is_available():
-        torch.cuda.manual_seed_all(seed)
-
-
-def to_dataloader(X: np.ndarray, y: np.ndarray, batch_size: int = 128, shuffle: bool = True) -> DataLoader:
-    if X.ndim == 2:
-        Xt = X.reshape(X.shape[0], X.shape[1], 1).astype(np.float32)
-    elif X.ndim == 3:
-        Xt = X.astype(np.float32)
-    else:
-        raise ValueError("Unexpected X shape")
-    yt = y.reshape(-1, 1).astype(np.float32)
-    tensX = torch.from_numpy(Xt)
-    tensy = torch.from_numpy(yt)
-    ds = TensorDataset(tensX, tensy)
-    return DataLoader(ds, batch_size=batch_size, shuffle=shuffle)
-
-
-def build_model(model_name: str, history_len: int, **kwargs) -> nn.Module:
-    model_name = model_name.lower()
-    if model_name == "linear":
-        return LinearAR(history_len=history_len)
-    elif model_name == "mlp":
-        return MLPRegressor(history_len=history_len, hidden_sizes=kwargs.get("hidden_sizes", [128, 64]), dropout=kwargs.get("dropout", 0.0))
-    elif model_name == "lstm":
-        return LSTMRegressor(input_size=1, hidden_size=kwargs.get("hidden_size", 64), num_layers=kwargs.get("num_layers", 1), dropout=kwargs.get("dropout", 0.0), bidirectional=kwargs.get("bidirectional", False))
-    else:
-        raise ValueError(f"Unknown model_name: {model_name}")
-
-
-def train(
-    csv_path: str,
-    model_name: str = "lstm",
-    history_len: int = 5,
-    batch_size: int = 128,
-    lr: float = 1e-3,
-    epochs: int = 30,
-    device: Optional[str] = None,
-    seed: int = 0,
-    checkpoint_path: str = "best_checkpoint.pth",
-    **model_kwargs
-) -> Tuple[nn.Module, DataPrep]:
-    """
-    Train and return (model, DataPrep object). Saves best model by validation MSE.
-    """
-    set_seed(seed)
-    device = device or ("cuda" if torch.cuda.is_available() else "cpu")
-    print("Device:", device)
-
-    dp = DataPrep(history_len=history_len)
-    sequences = dp.load_sequences(csv_path)
-    print(f"Loaded {len(sequences)} sequences from {csv_path!r}")
-
-    # chronological per-sequence splits (recommended)
-    dp.create_splits(sequences, train_frac=0.7, val_frac=0.15, split_mode="per_sequence")
-    pairs = dp.get_train_val_test_pairs()
-    X_train, y_train = pairs["train"]
-    X_val, y_val = pairs["val"]
-    X_test, y_test = pairs["test"]
-
-    if X_train.shape[0] == 0:
-        raise RuntimeError("No training pairs available. Check history_len and sequence lengths.")
-
-    # normalization fit on training features (scalar mean/std)
-    dp.fit_normalizer(X_train)
-    X_train_n = dp.transform(X_train)
-    y_train_n = dp.transform(y_train)
-    X_val_n = dp.transform(X_val) if X_val.shape[0] else np.empty_like(X_val)
-    y_val_n = dp.transform(y_val) if y_val.shape[0] else np.empty_like(y_val)
-    X_test_n = dp.transform(X_test) if X_test.shape[0] else np.empty_like(X_test)
-    y_test_n = dp.transform(y_test) if y_test.shape[0] else np.empty_like(y_test)
-
-    train_loader = to_dataloader(X_train_n, y_train_n, batch_size=batch_size, shuffle=True)
-    val_loader = to_dataloader(X_val_n, y_val_n, batch_size=batch_size, shuffle=False) if X_val_n.size else None
-    test_loader = to_dataloader(X_test_n, y_test_n, batch_size=batch_size, shuffle=False) if X_test_n.size else None
-
-    model = build_model(model_name, history_len, **model_kwargs).to(device)
-    optimizer = torch.optim.Adam(model.parameters(), lr=lr)
+def train_model(model, X_train, y_train, X_val, y_val, model_name, epochs, lr):
     criterion = nn.MSELoss()
+    optimizer = optim.Adam(model.parameters(), lr=lr)
+    train_dataset = TensorDataset(X_train, y_train)
+    train_loader = DataLoader(train_dataset, batch_size=BATCH_SIZE, shuffle=True)
+    history = {'train_loss': [], 'val_loss': []}
 
-    best_val = float("inf")
-    for ep in range(1, epochs + 1):
-        # train
+    for epoch in range(epochs):
         model.train()
-        losses = []
-        for xb, yb in train_loader:
-            xb = xb.to(device)
-            yb = yb.to(device).squeeze(-1)
-            pred = model(xb)
-            loss = criterion(pred, yb)
+        train_loss = 0.0
+        for inputs, targets in train_loader:
             optimizer.zero_grad()
+            outputs = model(inputs)
+            loss = criterion(outputs, targets)
             loss.backward()
             optimizer.step()
-            losses.append(loss.item())
-        train_mse = float(np.mean(losses)) if losses else 0.0
+            train_loss += loss.item() * inputs.size(0)
 
-        # val
-        val_mse = None
-        if val_loader is not None:
-            model.eval()
-            val_losses = []
-            with torch.no_grad():
-                for xb, yb in val_loader:
-                    xb = xb.to(device)
-                    yb = yb.to(device).squeeze(-1)
-                    pred = model(xb)
-                    val_losses.append(float(criterion(pred, yb).item()))
-            val_mse = float(np.mean(val_losses)) if val_losses else None
+        avg_train_loss = train_loss / len(train_loader.dataset)
 
-        print(f"Epoch {ep:03d} | train MSE: {train_mse:.6f}" + (f" | val MSE: {val_mse:.6f}" if val_mse is not None else ""))
-
-        # checkpoint
-        if val_mse is not None and val_mse < best_val:
-            best_val = val_mse
-            torch.save({
-                "model_state": model.state_dict(),
-                "optimizer_state": optimizer.state_dict(),
-                "epoch": ep,
-                "val_mse": val_mse,
-                "history_len": history_len,
-                "model_name": model_name,
-            }, checkpoint_path)
-            print(f"  -> Saved best model (val MSE {val_mse:.6f}) to {checkpoint_path}")
-
-    # evaluate on test set (load best)
-    if test_loader is not None:
-        if os.path.exists(checkpoint_path):
-            ckpt = torch.load(checkpoint_path, map_location=device)
-            model.load_state_dict(ckpt["model_state"])
-            print("Loaded best checkpoint from epoch", ckpt.get("epoch"))
         model.eval()
-        preds = []
-        tgts = []
         with torch.no_grad():
-            for xb, yb in test_loader:
-                xb = xb.to(device)
-                yb = yb.to(device).squeeze(-1)
-                p = model(xb)
-                preds.append(p.cpu().numpy())
-                tgts.append(yb.cpu().numpy())
-        if preds:
-            preds = np.concatenate(preds, axis=0)
-            tgts = np.concatenate(tgts, axis=0)
-            preds_orig = dp.inverse_transform(preds)
-            tgts_orig = dp.inverse_transform(tgts)
-            mse_test = float(np.mean((preds_orig - tgts_orig) ** 2))
-            mae_test = float(np.mean(np.abs(preds_orig - tgts_orig)))
-            print(f"Test MSE (orig scale): {mse_test:.6f} | Test MAE: {mae_test:.6f}")
-        else:
-            print("No test samples available to evaluate.")
+            val_outputs = model(X_val)
+            val_loss = criterion(val_outputs, y_val).item()
 
-    return model, dp
+        history['train_loss'].append(avg_train_loss)
+        history['val_loss'].append(val_loss)
 
+    print(f"[{model_name}] Final Train Loss: {history['train_loss'][-1]:.6f}, Final Val Loss: {val_loss:.6f}")
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--csv", type=str, required=False, default=None)
-    parser.add_argument("--model", type=str, default="lstm", choices=["linear", "mlp", "lstm"])
-    parser.add_argument("--history", type=int, default=5)
-    parser.add_argument("--batch", type=int, default=128)
-    parser.add_argument("--lr", type=float, default=1e-3)
-    parser.add_argument("--epochs", type=int, default=30)
-    parser.add_argument("--checkpoint", type=str, default="best_checkpoint.pth")
-    parser.add_argument("--seed", type=int, default=0)
-    args = parser.parse_args()
+    torch.save(model.state_dict(), f'{model_name}_best.pth')
 
-    CSV_PATH = args.csv or "/home/sanjana/Documents/.../your_file.csv"
-    train(
-        csv_path=CSV_PATH,
-        model_name=args.model,
-        history_len=args.history,
-        batch_size=args.batch,
-        lr=args.lr,
-        epochs=args.epochs,
-        seed=args.seed,
-        checkpoint_path=args.checkpoint,
-    )
+    return model, history
+
+def tune_and_train_all(file_path):
+    print("--- Q2.2: Tuning History Length p ---")
+    P_CANDIDATES = [3, 5, 10, 15, 20]
+    best_p = P_CANDIDATES[0]
+    best_val_loss = float('inf')
+
+    for p_test in P_CANDIDATES:
+        X_train, y_train, X_val, y_val, _, _, _, _ = load_data_and_process(file_path, p_test)
+        rnn_model = SimpleRNN(p=p_test, hidden_size=64, num_layers=2)
+        _, history = train_model(rnn_model, X_train, y_train, X_val, y_val,
+                                 model_name=f'RNN_p{p_test}_tuning', epochs=50, lr=LEARNING_RATE)
+        final_val_loss = history['val_loss'][-1]
+        if final_val_loss < best_val_loss:
+            best_val_loss = final_val_loss
+            best_p = p_test
+
+    print(f"\nOptimal History Length Selected: p = {best_p} (Min Val Loss: {best_val_loss:.6f})")
+    print("\n--- Q2.2: Final Model Training (using best p) ---")
+
+    X_train, y_train, X_val, y_val, X_test, y_test, scaler, p = load_data_and_process(file_path, best_p)
+
+    X_train_ar = X_train.squeeze(2)
+    X_val_ar = X_val.squeeze(2)
+
+    rnn_model_final = SimpleRNN(p=best_p, hidden_size=64, num_layers=2)
+    trained_rnn, rnn_history = train_model(rnn_model_final, X_train, y_train, X_val, y_val,
+                                           model_name='SimpleRNN_FINAL', epochs=EPOCHS, lr=LEARNING_RATE)
+
+    ar_model_final = LinearAR(p=best_p)
+    trained_ar, ar_history = train_model(ar_model_final, X_train_ar, y_train, X_val_ar, y_val,
+                                         model_name='LinearAR_FINAL', epochs=EPOCHS, lr=LEARNING_RATE)
+
+    mlp_model_final = SimpleMLP(p=best_p, hidden_size=64)
+    trained_mlp, mlp_history = train_model(mlp_model_final, X_train_ar, y_train, X_val_ar, y_val,
+                                           model_name='SimpleMLP_FINAL', epochs=EPOCHS, lr=LEARNING_RATE)
+
+    gru_model_final = SimpleGRU(p=best_p, hidden_size=64, num_layers=2)
+    trained_gru, gru_history = train_model(gru_model_final, X_train, y_train, X_val, y_val,
+                                           model_name='SimpleGRU_FINAL', epochs=EPOCHS, lr=LEARNING_RATE)
+
+    return (trained_rnn, rnn_history,
+            trained_ar, ar_history,
+            trained_mlp, mlp_history,
+            trained_gru, gru_history,
+            X_test, y_test, scaler, best_p)
+
+# Cell 3: function to train one experiment given a config dict
+def train_single_config(config, data_path):
+    # robust parsing of config fields
+    def safe_int(x, default):
+        if x is None:
+            return default
+        # handle pandas NaN (float) and other non-int types
+        try:
+            if isinstance(x, float) and np.isnan(x):
+                return default
+            return int(x)
+        except Exception:
+            return default
+
+    model_type = str(config["model"]).upper()
+    p = safe_int(config.get("p", None), default=3)
+    hidden_size = safe_int(config.get("hidden_size", None), default=64)
+    num_layers = safe_int(config.get("num_layers", None), default=1)
+    lr = float(config.get("lr", 0.001))
+    epochs = safe_int(config.get("epochs", 100), default=100)
+    batch_size = safe_int(config.get("batch_size", 32), default=32)
+    name = str(config.get("name", f"{model_type}_p{p}"))
+
+    # load data for this p
+    X_train, y_train, X_val, y_val, X_test, y_test, scaler, p_used = load_data_and_process(data_path, p)
+
+    # choose model and appropriate input shapes
+    if model_type == "AR":
+        model = LinearAR(p=p)
+        X_train_input = X_train.squeeze(2)
+        X_val_input = X_val.squeeze(2)
+        X_test_input = X_test.squeeze(2)
+    elif model_type == "MLP":
+        model = SimpleMLP(p=p, hidden_size=hidden_size)
+        X_train_input = X_train.squeeze(2)
+        X_val_input = X_val.squeeze(2)
+        X_test_input = X_test.squeeze(2)
+    elif model_type == "LSTM":
+        model = SimpleRNN(p=p, hidden_size=hidden_size, num_layers=num_layers)
+        X_train_input = X_train
+        X_val_input = X_val
+        X_test_input = X_test
+    elif model_type == "GRU":
+        model = SimpleGRU(p=p, hidden_size=hidden_size, num_layers=num_layers)
+        X_train_input = X_train
+        X_val_input = X_val
+        X_test_input = X_test
+    else:
+        raise ValueError("Unknown model type: " + model_type)
+
+    # sanity print
+    print(f"[CONFIG] name={name}, model={model_type}, p={p}, hidden_size={hidden_size}, num_layers={num_layers}, lr={lr}, epochs={epochs}, batch_size={batch_size}")
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    model = model.to(device)
+
+    X_train_input = X_train_input.to(device)
+    y_train = y_train.to(device)
+    X_val_input = X_val_input.to(device)
+    y_val = y_val.to(device)
+    X_test_input = X_test_input.to(device)
+    y_test = y_test.to(device)
+
+    criterion = nn.MSELoss()
+    optimizer = optim.Adam(model.parameters(), lr=lr)
+    train_ds = TensorDataset(X_train_input, y_train)
+    train_loader = DataLoader(train_ds, batch_size=batch_size, shuffle=True)
+
+    history = {"train_loss": [], "val_loss": []}
+
+    for epoch in range(epochs):
+        model.train()
+        running = 0.0
+        for xb, yb in train_loader:
+            optimizer.zero_grad()
+            out = model(xb)
+            loss = criterion(out, yb)
+            loss.backward()
+            optimizer.step()
+            running += loss.item() * xb.size(0)
+        avg_train = running / len(train_loader.dataset)
+
+        model.eval()
+        with torch.no_grad():
+            val_out = model(X_val_input)
+            val_loss = criterion(val_out, y_val).item()
+
+        history["train_loss"].append(avg_train)
+        history["val_loss"].append(val_loss)
+
+    torch.save(model.state_dict(), f"{name}_best.pth")
+
+    model.eval()
+    with torch.no_grad():
+        preds_norm = model(X_test_input).cpu().numpy().flatten()
+    y_test_norm = y_test.cpu().numpy().flatten()
+    y_test_orig = scaler.inverse_transform(y_test_norm.reshape(-1,1)).flatten()
+    preds_orig = scaler.inverse_transform(preds_norm.reshape(-1,1)).flatten()
+
+    return {
+        "name": name,
+        "config": config,
+        "model": model,
+        "history": history,
+        "X_test_input": X_test_input.cpu() if isinstance(X_test_input, torch.Tensor) else X_test_input,
+        "y_test_orig": y_test_orig,
+        "preds_orig": preds_orig,
+        "scaler": scaler,
+        "p": p_used
+    }
