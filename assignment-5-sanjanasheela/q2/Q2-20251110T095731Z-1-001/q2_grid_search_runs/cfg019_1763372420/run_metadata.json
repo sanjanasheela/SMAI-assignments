@@ -1,0 +1,28 @@
+{
+  "config_id": "cfg019_1763372420",
+  "timestamp": 1763372420,
+  "config": {
+    "model_type": "linear",
+    "history_len": 10,
+    "hidden_size": 32,
+    "num_layers": 2,
+    "lr": 0.001,
+    "batch_size": 128,
+    "epochs": 20,
+    "seed": 0
+  },
+  "csv_path": "/home/sanjana/Documents/SMAI/assignment-5-sanjanasheela/q2/Q2-20251110T095731Z-1-001/Q2/recurrence_timeseries.csv",
+  "num_sequences": 1,
+  "train_pairs": 37790,
+  "val_pairs": 8090,
+  "test_pairs": 8090,
+  "device": "cuda",
+  "best_val_mse_norm": 0.9523763305708997,
+  "best_epoch": 3,
+  "runtime_s": 2.4795515537261963,
+  "checkpoint": "cfg019_1763372420_best.pt",
+  "valcurve": "valcurve_cfg019_1763372420_linear_p10_hid32_nl2_lr0.001.png",
+  "scatter": "scatter_cfg019_1763372420_linear_p10_hid32_nl2_lr0.001.png",
+  "timeseries": "timeseries_cfg019_1763372420_linear_p10_hid32_nl2_lr0.001.png",
+  "closedloop": "closedloop_cfg019_1763372420_linear_p10_hid32_nl2_lr0.001.png"
+}

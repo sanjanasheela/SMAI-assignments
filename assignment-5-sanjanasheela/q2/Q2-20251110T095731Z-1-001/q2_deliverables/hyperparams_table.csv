@@ -1,0 +1,2 @@
+timestamp,csv_path,history_len,model_type,batch_size,hidden_size,num_layers,lr,epochs,seed,device,checkpoint,train_pairs,val_pairs,test_pairs,best_val_mse
+1763371704,/home/sanjana/Documents/SMAI/assignment-5-sanjanasheela/q2/Q2-20251110T095731Z-1-001/Q2/recurrence_timeseries.csv,5,lstm,128,64,1,0.001,30,0,cuda,./q2_deliverables/best_lstm_p5_1763371704.pth,37795,8095,8095,0.9677398282256036
