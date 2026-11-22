@@ -1,0 +1,122 @@
+
+🚀 Starting Challenge Search for >= 91.0% accuracy at Sun Oct 12 22:54:13 2025...
+
+--- Training: Config #1: Tanh, Hidden=[64, 32, 64], lr=0.005, Batch=128 ---
+INFO: Early stopping triggered at epoch 714.
+Result: Accuracy=85.52%, Params=4449, Samples=1785000
+
+--- Training: Config #2: Tanh, Hidden=[32, 16, 32], lr=0.005, Batch=128 ---
+INFO: Early stopping triggered at epoch 1107.
+Result: Accuracy=85.00%, Params=1201, Samples=2767500
+
+--- Training: Config #3: Tanh, Hidden=[16, 8, 16], lr=0.005, Batch=128 ---
+INFO: Early stopping triggered at epoch 157.
+Result: Accuracy=79.44%, Params=345, Samples=392500
+
+--- Training: Config #4: Tanh, Hidden=[32, 64, 32], lr=0.005, Batch=128 ---
+INFO: Early stopping triggered at epoch 868.
+Result: Accuracy=85.48%, Params=4321, Samples=2170000
+
+--- Training: Config #5: Tanh, Hidden=[16, 32, 16], lr=0.005, Batch=128 ---
+INFO: Early stopping triggered at epoch 875.
+Result: Accuracy=84.60%, Params=1137, Samples=2187500
+
+--- Training: Config #6: Tanh, Hidden=[8, 16, 8], lr=0.005, Batch=128 ---
+INFO: Early stopping triggered at epoch 1261.
+Result: Accuracy=85.04%, Params=313, Samples=3152500
+
+--- Training: Config #7: Tanh, Hidden=[64, 32, 64], lr=0.01, Batch=128 ---
+INFO: Early stopping triggered at epoch 842.
+Result: Accuracy=88.08%, Params=4449, Samples=2105000
+
+--- Training: Config #8: Tanh, Hidden=[32, 16, 32], lr=0.01, Batch=128 ---
+INFO: Early stopping triggered at epoch 582.
+Result: Accuracy=85.56%, Params=1201, Samples=1455000
+
+--- Training: Config #9: Tanh, Hidden=[16, 8, 16], lr=0.01, Batch=128 ---
+INFO: Early stopping triggered at epoch 663.
+Result: Accuracy=85.76%, Params=345, Samples=1657500
+
+--- Training: Config #10: Tanh, Hidden=[32, 64, 32], lr=0.01, Batch=128 ---
+INFO: Early stopping triggered at epoch 618.
+Result: Accuracy=86.64%, Params=4321, Samples=1545000
+
+--- Training: Config #11: Tanh, Hidden=[16, 32, 16], lr=0.01, Batch=128 ---
+INFO: Early stopping triggered at epoch 856.
+Result: Accuracy=86.44%, Params=1137, Samples=2140000
+
+--- Training: Config #12: Tanh, Hidden=[8, 16, 8], lr=0.01, Batch=128 ---
+INFO: Early stopping triggered at epoch 348.
+Result: Accuracy=83.92%, Params=313, Samples=870000
+
+--- Training: Config #13: ReLU, Hidden=[64, 32, 64], lr=0.005, Batch=128 ---
+INFO: Early stopping triggered at epoch 1128.
+Result: Accuracy=89.36%, Params=4449, Samples=2820000
+
+--- Training: Config #14: ReLU, Hidden=[32, 16, 32], lr=0.005, Batch=128 ---
+INFO: Early stopping triggered at epoch 1042.
+Result: Accuracy=87.84%, Params=1201, Samples=2605000
+
+--- Training: Config #15: ReLU, Hidden=[16, 8, 16], lr=0.005, Batch=128 ---
+INFO: Early stopping triggered at epoch 630.
+Result: Accuracy=83.72%, Params=345, Samples=1575000
+
+--- Training: Config #16: ReLU, Hidden=[32, 64, 32], lr=0.005, Batch=128 ---
+INFO: Early stopping triggered at epoch 1032.
+Result: Accuracy=87.52%, Params=4321, Samples=2580000
+
+--- Training: Config #17: ReLU, Hidden=[16, 32, 16], lr=0.005, Batch=128 ---
+INFO: Early stopping triggered at epoch 1105.
+Result: Accuracy=88.12%, Params=1137, Samples=2762500
+
+--- Training: Config #18: ReLU, Hidden=[8, 16, 8], lr=0.005, Batch=128 ---
+INFO: Early stopping triggered at epoch 165.
+Result: Accuracy=79.44%, Params=313, Samples=412500
+
+--- Training: Config #19: ReLU, Hidden=[64, 32, 64], lr=0.05, Batch=128 ---
+INFO: Early stopping triggered at epoch 742.
+Result: Accuracy=90.76%, Params=4449, Samples=1855000
+
+--- Training: Config #20: ReLU, Hidden=[32, 16, 32], lr=0.05, Batch=128 ---
+INFO: Early stopping triggered at epoch 628.
+Result: Accuracy=90.24%, Params=1201, Samples=1570000
+
+--- Training: Config #21: ReLU, Hidden=[16, 8, 16], lr=0.05, Batch=128 ---
+INFO: Early stopping triggered at epoch 540.
+Result: Accuracy=89.80%, Params=345, Samples=1350000
+
+--- Training: Config #22: ReLU, Hidden=[32, 64, 32], lr=0.05, Batch=128 ---
+INFO: Early stopping triggered at epoch 649.
+Result: Accuracy=90.40%, Params=4321, Samples=1622500
+
+--- Training: Config #23: ReLU, Hidden=[16, 32, 16], lr=0.05, Batch=128 ---
+INFO: Early stopping triggered at epoch 437.
+Result: Accuracy=90.04%, Params=1137, Samples=1092500
+
+--- Training: Config #24: ReLU, Hidden=[8, 16, 8], lr=0.05, Batch=128 ---
+INFO: Early stopping triggered at epoch 342.
+Result: Accuracy=88.00%, Params=313, Samples=855000
+
+--- Training: Config #25: ReLU, Hidden=[64, 32, 64], lr=0.01, Batch=128 ---
+INFO: Early stopping triggered at epoch 575.
+Result: Accuracy=89.12%, Params=4449, Samples=1437500
+
+--- Training: Config #26: ReLU, Hidden=[32, 16, 32], lr=0.01, Batch=128 ---
+INFO: Early stopping triggered at epoch 610.
+Result: Accuracy=88.44%, Params=1201, Samples=1525000
+
+--- Training: Config #27: ReLU, Hidden=[16, 8, 16], lr=0.01, Batch=128 ---
+INFO: Early stopping triggered at epoch 78.
+Result: Accuracy=79.44%, Params=345, Samples=195000
+
+--- Training: Config #28: ReLU, Hidden=[32, 64, 32], lr=0.01, Batch=128 ---
+INFO: Early stopping triggered at epoch 713.
+Result: Accuracy=88.12%, Params=4321, Samples=1782500
+
+--- Training: Config #29: ReLU, Hidden=[16, 32, 16], lr=0.01, Batch=128 ---
+INFO: Early stopping triggered at epoch 884.
+Result: Accuracy=88.64%, Params=1137, Samples=2210000
+
+--- Training: Config #30: ReLU, Hidden=[8, 16, 8], lr=0.01, Batch=128 ---
+INFO: Early stopping triggered at epoch 1037.
+Result: Accuracy=87.64%, Params=313, Samples=2592500

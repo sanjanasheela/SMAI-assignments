@@ -1,0 +1,26 @@
+
+🚀 Starting Challenge Search for >= 91.0% accuracy at Sun Oct 12 22:35:31 2025...
+
+--- Training: Config #1: Tanh, Hidden=[64, 32, 64] ---
+INFO: Early stopping triggered at epoch 1442.
+Result: Accuracy=92.08%, Params=4449, Samples=3605000
+
+--- Training: Config #2: Tanh, Hidden=[32, 16, 32] ---
+INFO: Early stopping triggered at epoch 977.
+Result: Accuracy=89.96%, Params=1201, Samples=2442500
+
+--- Training: Config #3: Tanh, Hidden=[16, 8, 16] ---
+INFO: Early stopping triggered at epoch 1035.
+Result: Accuracy=90.52%, Params=345, Samples=2587500
+
+--- Training: Config #4: Tanh, Hidden=[32, 64, 32] ---
+INFO: Early stopping triggered at epoch 1034.
+Result: Accuracy=91.44%, Params=4321, Samples=2585000
+
+--- Training: Config #5: Tanh, Hidden=[16, 32, 16] ---
+INFO: Early stopping triggered at epoch 889.
+Result: Accuracy=90.64%, Params=1137, Samples=2222500
+
+--- Training: Config #6: Tanh, Hidden=[8, 16, 8] ---
+INFO: Early stopping triggered at epoch 823.
+Result: Accuracy=90.12%, Params=313, Samples=2057500

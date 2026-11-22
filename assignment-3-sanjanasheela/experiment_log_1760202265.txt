@@ -1,0 +1,326 @@
+==================================================
+🚀 EXPERIMENT: ALL ACTIVATIONS, DEPTHS, WIDTHS
+==================================================
+
+--- Training: Arch: Depth=2, Width=16, Activation=ReLU ---
+INFO: Early stopping triggered at epoch 40.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=2, Width=32, Activation=ReLU ---
+INFO: Early stopping triggered at epoch 71.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=2, Width=64, Activation=ReLU ---
+INFO: Early stopping triggered at epoch 67.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=2, Width=128, Activation=ReLU ---
+INFO: Early stopping triggered at epoch 64.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=3, Width=16, Activation=ReLU ---
+INFO: Early stopping triggered at epoch 51.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=3, Width=32, Activation=ReLU ---
+INFO: Early stopping triggered at epoch 53.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=3, Width=64, Activation=ReLU ---
+Final Accuracy: 85.20%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=3, Width=128, Activation=ReLU ---
+Final Accuracy: 84.24%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=4, Width=16, Activation=ReLU ---
+INFO: Early stopping triggered at epoch 33.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=4, Width=32, Activation=ReLU ---
+INFO: Early stopping triggered at epoch 154.
+Final Accuracy: 85.28%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=4, Width=64, Activation=ReLU ---
+INFO: Early stopping triggered at epoch 49.
+Final Accuracy: 78.92%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=4, Width=128, Activation=ReLU ---
+INFO: Early stopping triggered at epoch 192.
+Final Accuracy: 84.00%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=5, Width=16, Activation=ReLU ---
+INFO: Early stopping triggered at epoch 35.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=5, Width=32, Activation=ReLU ---
+INFO: Early stopping triggered at epoch 56.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=5, Width=64, Activation=ReLU ---
+INFO: Early stopping triggered at epoch 117.
+Final Accuracy: 84.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=5, Width=128, Activation=ReLU ---
+INFO: Early stopping triggered at epoch 117.
+Final Accuracy: 83.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=2, Width=16, Activation=Tanh ---
+INFO: Early stopping triggered at epoch 34.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=2, Width=32, Activation=Tanh ---
+INFO: Early stopping triggered at epoch 40.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=2, Width=64, Activation=Tanh ---
+INFO: Early stopping triggered at epoch 37.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=2, Width=128, Activation=Tanh ---
+INFO: Early stopping triggered at epoch 96.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=3, Width=16, Activation=Tanh ---
+INFO: Early stopping triggered at epoch 149.
+Final Accuracy: 81.08%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=3, Width=32, Activation=Tanh ---
+Final Accuracy: 85.40%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=3, Width=64, Activation=Tanh ---
+INFO: Early stopping triggered at epoch 200.
+Final Accuracy: 84.72%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=3, Width=128, Activation=Tanh ---
+INFO: Early stopping triggered at epoch 144.
+Final Accuracy: 84.80%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=4, Width=16, Activation=Tanh ---
+INFO: Early stopping triggered at epoch 104.
+Final Accuracy: 79.92%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=4, Width=32, Activation=Tanh ---
+INFO: Early stopping triggered at epoch 94.
+Final Accuracy: 83.04%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=4, Width=64, Activation=Tanh ---
+INFO: Early stopping triggered at epoch 150.
+Final Accuracy: 84.32%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=4, Width=128, Activation=Tanh ---
+INFO: Early stopping triggered at epoch 97.
+Final Accuracy: 84.16%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=5, Width=16, Activation=Tanh ---
+INFO: Early stopping triggered at epoch 50.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=5, Width=32, Activation=Tanh ---
+INFO: Early stopping triggered at epoch 105.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=5, Width=64, Activation=Tanh ---
+INFO: Early stopping triggered at epoch 101.
+Final Accuracy: 83.68%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=5, Width=128, Activation=Tanh ---
+INFO: Early stopping triggered at epoch 92.
+Final Accuracy: 85.16%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=2, Width=16, Activation=Sigmoid ---
+INFO: Early stopping triggered at epoch 14.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=2, Width=32, Activation=Sigmoid ---
+INFO: Early stopping triggered at epoch 12.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=2, Width=64, Activation=Sigmoid ---
+INFO: Early stopping triggered at epoch 24.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=2, Width=128, Activation=Sigmoid ---
+INFO: Early stopping triggered at epoch 18.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=3, Width=16, Activation=Sigmoid ---
+INFO: Early stopping triggered at epoch 12.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=3, Width=32, Activation=Sigmoid ---
+INFO: Early stopping triggered at epoch 13.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=3, Width=64, Activation=Sigmoid ---
+INFO: Early stopping triggered at epoch 12.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=3, Width=128, Activation=Sigmoid ---
+INFO: Early stopping triggered at epoch 12.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=4, Width=16, Activation=Sigmoid ---
+INFO: Early stopping triggered at epoch 14.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=4, Width=32, Activation=Sigmoid ---
+INFO: Early stopping triggered at epoch 12.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=4, Width=64, Activation=Sigmoid ---
+INFO: Early stopping triggered at epoch 12.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=4, Width=128, Activation=Sigmoid ---
+INFO: Early stopping triggered at epoch 12.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=5, Width=16, Activation=Sigmoid ---
+INFO: Early stopping triggered at epoch 15.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=5, Width=32, Activation=Sigmoid ---
+INFO: Early stopping triggered at epoch 12.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=5, Width=64, Activation=Sigmoid ---
+INFO: Early stopping triggered at epoch 12.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=5, Width=128, Activation=Sigmoid ---
+INFO: Early stopping triggered at epoch 12.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=2, Width=16, Activation=Identity ---
+INFO: Early stopping triggered at epoch 25.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=2, Width=32, Activation=Identity ---
+INFO: Early stopping triggered at epoch 28.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=2, Width=64, Activation=Identity ---
+INFO: Early stopping triggered at epoch 27.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=2, Width=128, Activation=Identity ---
+INFO: Early stopping triggered at epoch 28.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=3, Width=16, Activation=Identity ---
+INFO: Early stopping triggered at epoch 19.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=3, Width=32, Activation=Identity ---
+INFO: Early stopping triggered at epoch 24.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=3, Width=64, Activation=Identity ---
+INFO: Early stopping triggered at epoch 18.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=3, Width=128, Activation=Identity ---
+INFO: Early stopping triggered at epoch 20.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=4, Width=16, Activation=Identity ---
+INFO: Early stopping triggered at epoch 19.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=4, Width=32, Activation=Identity ---
+INFO: Early stopping triggered at epoch 17.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=4, Width=64, Activation=Identity ---
+INFO: Early stopping triggered at epoch 22.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=4, Width=128, Activation=Identity ---
+INFO: Early stopping triggered at epoch 27.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=5, Width=16, Activation=Identity ---
+INFO: Early stopping triggered at epoch 15.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=5, Width=32, Activation=Identity ---
+INFO: Early stopping triggered at epoch 20.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=5, Width=64, Activation=Identity ---
+INFO: Early stopping triggered at epoch 21.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=5, Width=128, Activation=Identity ---
+INFO: Early stopping triggered at epoch 24.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+
+
+==================================================
+📊 LOGGING COMPLETE. SUMMARY PLOTS WILL BE SHOWN IN THE NOTEBOOK.
+==================================================

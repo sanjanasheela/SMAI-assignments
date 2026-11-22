@@ -1,0 +1,10 @@
+==================================================
+🚀 EXPERIMENT: ALL ACTIVATIONS, DEPTHS, WIDTHS
+==================================================
+
+--- Training: Arch: Depth=2, Width=16, Activation=ReLU ---
+INFO: Early stopping triggered at epoch 43.
+Final Accuracy: 79.44%
+Accuracy is not > 87%, skipping map display.
+
+--- Training: Arch: Depth=2, Width=32, Activation=ReLU ---
