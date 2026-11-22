@@ -1,0 +1,11 @@
+[34m[1mwandb[0m: [32m[41mERROR[0m The nbformat package was not found. It is required to save notebook history.
+Epoch 01 | Train Loss: 0.6045, Val Loss: 0.3592, Val Acc: 0.8744, Val RMSE: 0.0460
+Epoch 02 | Train Loss: 0.4052, Val Loss: 0.3148, Val Acc: 0.8876, Val RMSE: 0.0336
+Epoch 03 | Train Loss: 0.3610, Val Loss: 0.3037, Val Acc: 0.8919, Val RMSE: 0.0344
+Epoch 04 | Train Loss: 0.3365, Val Loss: 0.2784, Val Acc: 0.9019, Val RMSE: 0.0295
+Epoch 05 | Train Loss: 0.3251, Val Loss: 0.2735, Val Acc: 0.9021, Val RMSE: 0.0357
+Epoch 06 | Train Loss: 0.3083, Val Loss: 0.2606, Val Acc: 0.9056, Val RMSE: 0.0359
+Epoch 07 | Train Loss: 0.3006, Val Loss: 0.2548, Val Acc: 0.9063, Val RMSE: 0.0409
+Epoch 08 | Train Loss: 0.2910, Val Loss: 0.2480, Val Acc: 0.9145, Val RMSE: 0.0316
+Epoch 09 | Train Loss: 0.2848, Val Loss: 0.2426, Val Acc: 0.9158, Val RMSE: 0.0389
+Epoch 10 | Train Loss: 0.2812, Val Loss: 0.2437, Val Acc: 0.9120, Val RMSE: 0.0362

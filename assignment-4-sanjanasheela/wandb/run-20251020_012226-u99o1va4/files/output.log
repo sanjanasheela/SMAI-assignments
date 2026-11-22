@@ -1,0 +1,16 @@
+[34m[1mwandb[0m: [32m[41mERROR[0m The nbformat package was not found. It is required to save notebook history.
+Epoch 01 | Train Loss: 0.6337, Val Loss: 0.4105, Val Acc: 0.8553, Val RMSE: 0.0429
+Epoch 02 | Train Loss: 0.4219, Val Loss: 0.3350, Val Acc: 0.8823, Val RMSE: 0.0351
+Epoch 03 | Train Loss: 0.3732, Val Loss: 0.3078, Val Acc: 0.8910, Val RMSE: 0.0612
+Epoch 04 | Train Loss: 0.3504, Val Loss: 0.2917, Val Acc: 0.8973, Val RMSE: 0.0630
+Epoch 05 | Train Loss: 0.3302, Val Loss: 0.2950, Val Acc: 0.8922, Val RMSE: 0.0387
+Epoch 06 | Train Loss: 0.3168, Val Loss: 0.2738, Val Acc: 0.9014, Val RMSE: 0.0415
+Epoch 07 | Train Loss: 0.3064, Val Loss: 0.2629, Val Acc: 0.9080, Val RMSE: 0.0584
+Epoch 08 | Train Loss: 0.3013, Val Loss: 0.2637, Val Acc: 0.9034, Val RMSE: 0.0449
+Epoch 09 | Train Loss: 0.2921, Val Loss: 0.2679, Val Acc: 0.9072, Val RMSE: 0.0428
+Epoch 10 | Train Loss: 0.2855, Val Loss: 0.2521, Val Acc: 0.9111, Val RMSE: 0.0445
+
+✅ Final Test Performance:
+Test Accuracy: 0.9051
+Test MAE: 0.0354
+Test RMSE: 0.0451

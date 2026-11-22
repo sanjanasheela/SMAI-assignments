@@ -1,0 +1,40 @@
+                                                              
+Epoch 01 | Train Loss: 0.6337, Val Loss: 0.4105, Val Acc: 0.8553, Val RMSE: 0.0429
+Epoch 02 | Train Loss: 0.4219, Val Loss: 0.3350, Val Acc: 0.8823, Val RMSE: 0.0351
+Epoch 03 | Train Loss: 0.3732, Val Loss: 0.3078, Val Acc: 0.8910, Val RMSE: 0.0612
+Epoch 04 | Train Loss: 0.3504, Val Loss: 0.2917, Val Acc: 0.8973, Val RMSE: 0.0630
+Epoch 05 | Train Loss: 0.3302, Val Loss: 0.2950, Val Acc: 0.8922, Val RMSE: 0.0387
+Epoch 06 | Train Loss: 0.3168, Val Loss: 0.2738, Val Acc: 0.9014, Val RMSE: 0.0415
+Epoch 07 | Train Loss: 0.3064, Val Loss: 0.2629, Val Acc: 0.9080, Val RMSE: 0.0584
+Epoch 08 | Train Loss: 0.3013, Val Loss: 0.2637, Val Acc: 0.9034, Val RMSE: 0.0449
+Epoch 09 | Train Loss: 0.2921, Val Loss: 0.2679, Val Acc: 0.9072, Val RMSE: 0.0428
+Epoch 10 | Train Loss: 0.2855, Val Loss: 0.2521, Val Acc: 0.9111, Val RMSE: 0.0445
+Fashion-MNIST dataset loaded successfully.
+Number of training samples: 60000
+Number of test samples: 10000
+torch.Size([32, 1, 28, 28])
+torch.Size([32])
+10000
+60000
+10000
+54000
+6000
+MultiTaskCNN(
+  (backbone): ModuleList(
+    (0): Sequential(
+      (0): Conv2d(1, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (1): BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): ReLU()
+      (3): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+    )
+    (1): Sequential(
+      (0): Conv2d(32, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): ReLU()
+      (3): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+    )
+  )
+  (dropout): Dropout(p=0.3, inplace=False)
+  (class_head): Linear(in_features=3136, out_features=10, bias=True)
+  (reg_head): Linear(in_features=3136, out_features=1, bias=True)
+)
